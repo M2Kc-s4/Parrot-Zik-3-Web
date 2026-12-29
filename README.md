@@ -38,7 +38,7 @@ Tested with firmware 3.07.
 
 ```bash
 bun install
-bun build --compile --target=browser --minify ./index.html --outdir=dist
+bun build --compile --target=browser --minify ./src/app/index.html --outdir=dist
 ```
 
 Open the address printed in the console and connect to your headphones.
