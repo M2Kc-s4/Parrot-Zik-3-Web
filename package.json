@@ -1,0 +1,27 @@
+{
+  "name": "bun-react-template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --hot src/index.ts",
+    "start": "bun src/app/index.html --host 127.0.0.1",
+    "build": "bun build --compile --target=browser --minify ./src/app/index.html --outdir=dist",
+    "typecheck": "bun check"
+  },
+  "dependencies": {
+    "bun-plugin-tailwind": "^0.1.2",
+    "react": "^19",
+    "react-dom": "^19",
+    "tailwindcss": "^4.1.11"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/w3c-web-serial": "^1.0.9"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}
