@@ -129,7 +129,6 @@ export class ZikClient {
                 const notify = root.tagName === 'notify' ? root : root.querySelector('notify')
                 if (notify) {
                     const path = notify.getAttribute('path') ?? ''
-                    console.log('<= notify', path)
                     this.listeners.get(path)?.forEach(h => h())
                 }
 

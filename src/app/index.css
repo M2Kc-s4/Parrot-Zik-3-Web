@@ -662,7 +662,6 @@ body::before {
     margin-top: 2px;
 }
 
-/* индикатор «играет» — три бегущие полоски */
 .track-eq {
     display: flex;
     align-items: flex-end;
@@ -686,4 +685,38 @@ body::before {
 @keyframes track-eq-bounce {
     0%, 100% { transform: scaleY(.4); }
     50%      { transform: scaleY(1); }
+}
+
+.orbit .node-mirror {
+    fill: #2a2830;
+    stroke: var(--tan);
+    stroke-width: 2;
+    opacity: .7;
+    filter: drop-shadow(0 0 4px rgba(217,160,102,.4));
+}
+
+.orbit .orbit-axis {
+    stroke: var(--tan);
+    stroke-width: 1.5;
+    opacity: .35;
+    stroke-dasharray: 2 6;
+}
+.orbit .orbit-arc {
+    fill: none;
+    stroke: url(#orbitArcGrad);
+    stroke-width: 3;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px rgba(217,160,102,.55));
+    transition: d .2s var(--ease);
+}
+
+.orbit .orbit-marker {
+    fill: #2a2830;
+    stroke: var(--tan-3);
+    stroke-width: 2;
+    filter: drop-shadow(0 0 8px rgba(217,160,102,.7));
+}
+
+.orbit .orbit-marker-core {
+    fill: var(--tan-3);
 }

@@ -27,6 +27,7 @@ export function EqPage({ client }: EqPageProps) {
     const soundEffect = useFetch(() => api.soundEffect.get(client))
 
     const [localThumb, setLocalThumb] = useState<ThumbValue | null>(null)
+    const [localAngle, setLocalAngle] = useState<number | null>(null)
 
     useEffect(() => {
         if (thumb.data) setLocalThumb(thumb.data)
@@ -41,6 +42,20 @@ export function EqPage({ client }: EqPageProps) {
         const gains = thumbToGains(v.r, v.theta)
         const payload = `${gains.join(',')},${v.r},${v.theta}`
         api.equalizer.thumbSet(client, payload).then(thumb.refetch)
+    }, 150)
+
+    useEffect(() => {
+        if (soundEffect.data) setLocalAngle(soundEffect.data.angle)
+    }, [soundEffect.data])
+
+    const setSpatialAngle = (v: number) => {
+        setLocalAngle(v)
+        setSpatialAngleDebounced(v)
+    }
+
+    const setSpatialAngleDebounced = useDebounce((v: number) => {
+        api.soundEffect.angleSet(client, v as 30 | 60 | 90 | 120 | 180)
+            .then(soundEffect.refetch)
     }, 150)
 
 
@@ -60,10 +75,6 @@ export function EqPage({ client }: EqPageProps) {
         api.soundEffect.enabledSet(client, v).then(soundEffect.refetch)
     }
 
-    const setSpatialAngleDebounced = useDebounce((v: number) => {
-        api.soundEffect.angleSet(client, v as 30 | 60 | 90 | 120 | 180).then(soundEffect.refetch)
-    }, 150)
-
     const setSpatialRoom = (v: string) => {
         api.soundEffect.roomSet(client, v as 'living' | 'silent' | 'jazz' | 'concert').then(soundEffect.refetch)
     }   
@@ -75,7 +86,8 @@ export function EqPage({ client }: EqPageProps) {
         smartTune.data === null ||
         delay.data === null ||
         soundEffect.data === null ||
-        !localThumb
+        !localThumb ||
+        localAngle === null
     ) return <Spinner />
 
     return (
@@ -106,7 +118,7 @@ export function EqPage({ client }: EqPageProps) {
 
             <SectionTitle>Пространственный звук</SectionTitle>
             <Card>
-                <SpatialOrbit value={soundEffect.data.angle} onChange={setSpatialAngleDebounced} />
+                <SpatialOrbit value={localAngle} onChange={setSpatialAngle} />
                 <Field>
                     <FieldLabel>Включён</FieldLabel>
                     <Switch checked={soundEffect.data.enabled} onChange={setSpatialEnabled} />
